@@ -10,11 +10,21 @@ cannot make live calls until Google approves API access**.
 |---|---|
 | GBP verified | 2026-11-24 |
 | Eligible to request API access | **2027-01-23** (60 days after verification) |
-| Google Cloud project | not created yet |
-| OAuth client | not created yet |
-| CLI | ready (`gbp.mjs`) |
-| Access request | not submitted |
-| Approved quota | unknown (300 QPM = approved) |
+| Google Cloud project | created — `sugs-property-services`, number `536180103951` |
+| APIs enabled | Account Management, Business Information, Performance |
+| v4 API (`mybusiness.googleapis.com`) | not enableable yet — restricted until approval |
+| OAuth client | created — `SUGS GBP CLI` (Desktop app) |
+| Test users | `mjddawang.ph@gmail.com`, `sugspropertyservices@gmail.com` |
+| OAuth token | authorized 2026-11-24, stored at `~/.config/sugs-gbp/token.json` |
+| Access request | **not submitted** — eligible 2027-01-23 |
+| Approved quota | 0 QPM, confirmed by a 429 on `accounts` |
+
+The OAuth chain is complete: `accounts` returns a **429 quota exceeded**, not a
+401. That is the expected result until Google approves API access; it proves the
+token, scope, project, and API enablement are wired correctly.
+
+Only the access request remains. Everything below under *One-time setup* is
+already done.
 
 Google requires the profile to be verified and active for **60+ days** before it
 will approve API access, and the request must come from an owner/manager email
@@ -38,7 +48,7 @@ on the profile. Applying earlier is almost always rejected. See
 All commands support `--dry-run`, which prints the exact HTTP request without a
 token. Use it to prepare posts and edits before approval.
 
-## One-time setup
+## One-time setup (already completed)
 
 ### 1. Create the Cloud project
 
