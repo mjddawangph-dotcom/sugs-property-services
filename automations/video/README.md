@@ -1,7 +1,13 @@
-# Sug's Property Services — 30s Reels ad
+# Sug's Property Services — video project
 
-A 30-second vertical ad for **Facebook Reels** and **Instagram Reels**, built with
-[Remotion](https://www.remotion.dev) (React → MP4) from the photos and facts on
+Remotion (React → MP4) builds for this business. Two compositions live here:
+
+| Composition | What it is |
+|---|---|
+| `SugsReel30` | the 30 s vertical ad for Facebook and Instagram Reels |
+| `SugsAppSplash` | a 4 s app-splash screen for the Google OAuth verification demo |
+
+Everything is built from the photos and facts on
 [sugspropertyservices.com](https://sugspropertyservices.com/).
 
 | Output | Spec |

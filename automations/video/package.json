@@ -1,8 +1,8 @@
 {
-  "name": "reels-15s",
+  "name": "sugs-video",
   "version": "1.0.0",
   "private": true,
-  "description": "Sug's Property Services \u2014 30s vertical ad for Facebook & Instagram Reels (Remotion).",
+  "description": "Sug's Property Services \u2014 Remotion video project: 30s Reels ad and 4s app splash.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "still": "remotion still src/index.ts SugsReel30 out/still.png --frame=40",
