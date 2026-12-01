@@ -37,7 +37,7 @@ Desert, California.
 | Reviews | None yet. `reviews` and `reply` commands built 2026-12-02 (dry-run only until quota). No reviews section on the site until 10+ real Google reviews exist. |
 | Booking | **Not built.** `automations/bookings/` is empty. |
 | Outreach | **Not built.** `automations/outreach/` is empty. |
-| Inbound | Formspree `xzeenprg` on `/contact`. **Target email unverified** — the Formspree dashboard needs a login we do not hold. Do not assume it followed the public-address change. No CRM, no auto-reply. |
+| Inbound | Formspree `xzeenprg` on `/contact` → **`sugspropertyservices@gmail.com`**, confirmed in the form's Workflow on 2026-12-02. `contact@sugspropertyservices.com` was added as a second linked email but is **PENDING verification**; the form still delivers to the Gmail until it is verified *and* the Workflow email action is repointed. Free plan: 2/2 linked emails, 50 submissions/month. |
 | Social | Reels ad source and final MP4 committed at `automations/video/`. No publishing API credentials, so nothing can be posted yet. |
 | OAuth consent screen | **In production since 2026-12-02** (published unverified: Danger UI and a hard 100-user cap apply). Branding set: home `https://sugspropertyservices.com/`, privacy `/privacy`, authorized domain `sugspropertyservices.com`. Demo surface at `/app/`. |
 | OAuth verification demo | Clickable surface at `/app/` (`site/app/index.html`, `noindex`, absent from the sitemap) plus a `SugsAppSplash` video in `automations/video/`. |
