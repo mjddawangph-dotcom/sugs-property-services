@@ -55,9 +55,13 @@ Desert, California.
   is on the grant. Publishing the app removes the limit.
 - The GBP CLI can only `--dry-run` until quota is granted. A live call returns
   429, which is the expected state, not a bug.
-- Root `DEV_GUIDE.md` is a stale duplicate of `docs/05-runbook/DEV_GUIDE.md`.
+- Root `DEV_GUIDE.md` is only a pointer to `docs/05-runbook/DEV_GUIDE.md`. Do
+  not add facts to it; it duplicated content and drifted before.
 
 ## Layout
 
 `site/` deploy root · `docs/` business plan, SEO, runbook · `automations/` GBP
 CLI and Reels build · `assets/` brand staging.
+
+Unscheduled ideas and future work go in `docs/ROADMAP.md` — not in this file,
+which records only verified current state.
