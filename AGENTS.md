@@ -11,7 +11,11 @@ Read this before touching the repo. This file is the load-bearing state. The
 Owner-operated lawn care and property maintenance, Victorville and the High
 Desert, California.
 
-- Owner: Gustavo Lopez · (909) 582-6445 · sugspropertyservices@gmail.com
+- Owner: Gustavo Lopez · (909) 582-6445
+- **Public email `contact@sugspropertyservices.com`** since 2026-12-02, on every
+  page and in the schema. The GBP account and the Formspree account are still
+  `sugspropertyservices@gmail.com` — form delivery did not change with the
+  displayed address.
 - Live: <https://sugspropertyservices.com/>
 - Hosting: Cloudflare Pages, builds from `main`, build output dir `site`
 - **The repo is public.** No secrets, home address, ID documents, or `.env`.
