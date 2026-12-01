@@ -62,6 +62,8 @@ const BOOLEAN_FLAGS = new Set([
   "print-url",
   "no-browser",
   "help",
+  "unanswered",
+  "delete",
 ]);
 
 const HELP = `Sug's Property Services — Google Business Profile CLI
@@ -79,6 +81,8 @@ Commands:
   posts --location ID       List local posts
   post --location ID ...    Create a local post
   media --location ID ...   Add a photo from a public URL
+  reviews --location ID     List reviews (newest first, 50 per page)
+  reply --location ID ...   Reply to a review, or delete an existing reply
 
 Global options:
   --json                    Print raw JSON instead of a table
@@ -114,6 +118,14 @@ post:
 media:
   --url URL                 Publicly reachable photo URL (required)
   --category NAME           COVER|EXTERIOR|AT_WORK|TEAM|... (default ADDITIONAL)
+
+reviews:
+  --unanswered              Only reviews that have no reply yet
+
+reply:
+  --review ID               Review ID, or its full accounts/.../reviews/... name
+  --comment TEXT            Reply text
+  --delete                  Delete the existing reply instead of writing one
 
 Examples:
   node automations/gbp/gbp.mjs auth
@@ -280,6 +292,30 @@ function locationId(value) {
   return match[1];
 }
 
+/**
+ * Reviews are addressed as accounts/{a}/locations/{l}/reviews/{r}. Accept a
+ * full resource name or just the trailing review ID.
+ */
+function reviewPath(account, location, review) {
+  const raw = String(review).trim();
+  if (/^accounts\/\d+\/locations\/\d+\/reviews\/.+$/.test(raw)) return raw;
+
+  const id = raw.split("/").filter(Boolean).pop();
+  if (!id) throw new Error(`Invalid --review ${review}. Use the review ID or its full resource name.`);
+  return `accounts/${account}/locations/${location}/reviews/${id}`;
+}
+
+/**
+ * Live commands must resolve the real account; dry runs only need a stand-in so
+ * the printed request stays readable.
+ */
+async function accountFor(options) {
+  if (options["dry-run"]) {
+    return options.account ? normalizeAccount(options.account) : "ACCOUNT";
+  }
+  return resolveAccount(options.account);
+}
+
 async function resolveAccount(explicit) {
   if (explicit) return normalizeAccount(explicit);
 
@@ -347,6 +383,43 @@ function printPosts(data) {
     console.log(`${post.name}  [${state}]`);
     console.log(`  ${(post.summary || "").replace(/\s+/g, " ").slice(0, 120)}`);
     if (post.createTime) console.log(`  created: ${post.createTime}`);
+  }
+}
+
+const STARS = {
+  ONE: 1,
+  TWO: 2,
+  THREE: 3,
+  FOUR: 4,
+  FIVE: 5,
+};
+
+function printReviews(data) {
+  const reviews = data.reviews || [];
+  if (!reviews.length) {
+    console.log("No reviews.");
+    return;
+  }
+
+  for (const review of reviews) {
+    const stars = STARS[review.starRating] || 0;
+    const answered = Boolean(review.reviewReply && review.reviewReply.comment);
+    const who = (review.reviewer && review.reviewer.displayName) || "A Google user";
+    const when = (review.createTime || "").slice(0, 10);
+
+    console.log(`${"★".repeat(stars)}${"☆".repeat(5 - stars)}  ${who}  ${when}  ${answered ? "[replied]" : "[NO REPLY]"}`);
+    console.log(`  ${(review.comment || "(rating only)").replace(/\s+/g, " ").slice(0, 160)}`);
+    if (answered) {
+      console.log(`  reply: ${review.reviewReply.comment.replace(/\s+/g, " ").slice(0, 160)}`);
+    }
+    const id = (review.name || "").split("/").pop();
+    if (id) console.log(`  id: ${id}`);
+  }
+
+  const total = data.totalReviewCount;
+  if (typeof total === "number") console.log(`\n${reviews.length} shown, ${total} total.`);
+  if (data.nextPageToken) {
+    console.log("More reviews available; this CLI shows the first page (50).");
   }
 }
 
@@ -603,7 +676,7 @@ async function cmdPost(options) {
   if (String(options.summary).length > 1500) throw new Error("summary must be 1500 characters or fewer.");
 
   const id = locationId(options.location);
-  const account = options.account ? normalizeAccount(options.account) : "ACCOUNT";
+  const account = await accountFor(options);
 
   const body = {
     languageCode: options.language || "en-US",
@@ -640,7 +713,7 @@ async function cmdMedia(options) {
   if (!options.url) throw new Error("media requires --url (a publicly reachable image).");
 
   const id = locationId(options.location);
-  const account = options.account ? normalizeAccount(options.account) : "ACCOUNT";
+  const account = await accountFor(options);
   const category = String(options.category || "ADDITIONAL").toUpperCase();
 
   if (!MEDIA_CATEGORIES.has(category)) {
@@ -660,6 +733,67 @@ async function cmdMedia(options) {
   }
 
   const data = await api(url, { method: "POST", body });
+  console.log(JSON.stringify(data, null, 2));
+}
+
+async function cmdReviews(options) {
+  if (!options.location) throw new Error("reviews requires --location.");
+
+  const id = locationId(options.location);
+  const account = await accountFor(options);
+  const url = `${V4_API}/accounts/${account}/locations/${id}/reviews?pageSize=50`;
+
+  if (options["dry-run"]) {
+    console.log(JSON.stringify({ method: "GET", url }, null, 2));
+    return;
+  }
+
+  const data = await api(url);
+
+  if (options.unanswered) {
+    const pending = (data.reviews || []).filter(
+      (review) => !(review.reviewReply && review.reviewReply.comment)
+    );
+    if (options.json) return console.log(JSON.stringify({ ...data, reviews: pending }, null, 2));
+    console.log(`Unanswered only:\n`);
+    return printReviews({ ...data, reviews: pending });
+  }
+
+  if (options.json) return console.log(JSON.stringify(data, null, 2));
+  printReviews(data);
+}
+
+async function cmdReply(options) {
+  if (!options.location) throw new Error("reply requires --location.");
+  if (!options.review) throw new Error("reply requires --review (a review ID or its full resource name).");
+  if (!options.delete && !options.comment) {
+    throw new Error("reply requires --comment (or --delete to remove an existing reply).");
+  }
+
+  const id = locationId(options.location);
+  const account = await accountFor(options);
+  const url = `${V4_API}/${reviewPath(account, id, options.review)}/reply`;
+
+  // Deleting is the only way to undo a published reply, so it is a first-class
+  // action rather than something to hand-edit in the console later.
+  if (options.delete) {
+    if (options["dry-run"]) {
+      console.log(JSON.stringify({ method: "DELETE", url }, null, 2));
+      return;
+    }
+    await api(url, { method: "DELETE" });
+    console.log("Reply deleted.");
+    return;
+  }
+
+  const body = { comment: String(options.comment) };
+
+  if (options["dry-run"]) {
+    console.log(JSON.stringify({ method: "PUT", url, body }, null, 2));
+    return;
+  }
+
+  const data = await api(url, { method: "PUT", body });
   console.log(JSON.stringify(data, null, 2));
 }
 
@@ -736,6 +870,12 @@ async function main() {
       break;
     case "media":
       await cmdMedia(options);
+      break;
+    case "reviews":
+      await cmdReviews(options);
+      break;
+    case "reply":
+      await cmdReply(options);
       break;
     default:
       throw new Error(`Unknown command: ${command}. Run with --help.`);

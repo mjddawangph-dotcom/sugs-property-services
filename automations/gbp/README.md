@@ -44,6 +44,8 @@ on the profile. Applying earlier is almost always rejected. See
 | `posts` | My Business v4 | List local posts |
 | `post` | My Business v4 | Create a standard/event/offer post with CTA and photo |
 | `media` | My Business v4 | Add a photo from a public URL |
+| `reviews` | My Business v4 | List reviews; `--unanswered` shows only those without a reply |
+| `reply` | My Business v4 | Reply to a review; `--delete` removes an existing reply |
 
 All commands support `--dry-run`, which prints the exact HTTP request without a
 token. Use it to prepare posts and edits before approval.
@@ -144,6 +146,27 @@ node automations/gbp/gbp.mjs post --location locations/987654321 \
 
 `patch --payload file.json --update-mask profile.description,hours` is available
 for edits the convenience flags do not cover.
+
+### Reviews
+
+The reply SLA is 48 hours, so `--unanswered` is the command that matters:
+
+```bash
+# What still needs a reply
+node automations/gbp/gbp.mjs reviews --location locations/987654321 --unanswered
+
+# Reply to one (the review id is printed by the list command)
+node automations/gbp/gbp.mjs reply --location locations/987654321 \
+  --review AbCdEf123 --comment "Thanks for the mowing in Hesperia — glad the edges came out clean."
+
+# Undo a reply that went out wrong
+node automations/gbp/gbp.mjs reply --location locations/987654321 \
+  --review AbCdEf123 --delete
+```
+
+`--review` also accepts a full `accounts/.../reviews/...` resource name.
+Replies are public the moment they are sent, so check the text first with
+`--dry-run`, which prints the exact request without a token.
 
 ## Security
 

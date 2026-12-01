@@ -29,7 +29,7 @@ Desert, California.
 | Google Business Profile | Verified 2026-11-24 · Place ID `ChIJPQJ1OqW3VyIRKWMs3o_qEcg` |
 | GBP API access | Project `536180103951`. OAuth wired end to end. **Quota 0 QPM.** Eligible to request access **2027-01-23**. |
 | GBP OAuth token | **Live and durable** — authorized 2026-12-01T18:20Z as `mjddawang.ph@gmail.com` (confirmed a profile manager). Calls still return 429 until quota is granted; that is the only remaining API dependency. |
-| Reviews | None. No reviews section on the site by design until 10+ real Google reviews exist. |
+| Reviews | None yet. `reviews` and `reply` commands built 2026-12-02 (dry-run only until quota). No reviews section on the site until 10+ real Google reviews exist. |
 | Booking | **Not built.** `automations/bookings/` is empty. |
 | Outreach | **Not built.** `automations/outreach/` is empty. |
 | Inbound | Formspree `xzeenprg` on `/contact` → Gmail. No CRM, no auto-reply. |
