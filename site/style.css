@@ -1315,9 +1315,11 @@ html[data-theme="dark"] .promise-strip {
   background: rgba(32, 37, 31, 0.86);
 }
 
+/* Dark surfaces need brighter art, not a cream disc: swap in the dark-cut
+   emblem. The URL resolves against this stylesheet, so it holds on every page
+   whether the markup uses "assets/…" or "/assets/…". */
 html[data-theme="dark"] .brand-logo {
-  border-radius: 50%;
-  background: #f2f0e6;
+  content: url("assets/brand/logo-dark.svg");
 }
 
 html[data-theme="dark"] .button:not(.button-outline),

@@ -341,7 +341,12 @@ The header theme toggle switches the entire page between light and dark.
 - Dark palette tokens live under `html[data-theme="dark"]` in style.css.
 - The header, mobile menu, cards, forms, carousel controls, modal, sticky
   mobile CTA, and footer all have dark-theme treatments.
-- The brand logo gets a light circular backing in dark mode for contrast.
+- The header emblem swaps to `assets/brand/logo-dark.svg` in dark mode, via
+  `content: url(...)` on `html[data-theme="dark"] .brand-logo`. That file is a
+  dark cut of the same artwork - identical geometry, every gradient stop
+  brightened for a `#0f1512` surface. Do not use `filter: invert()` instead: it
+  turns the greens magenta and the gold navy. The URL resolves against
+  style.css, so keep it repo-relative rather than root-relative.
 
 When adding a component, use the existing color variables first. If a color is
 hard-coded, add a corresponding `html[data-theme="dark"]` rule.
