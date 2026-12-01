@@ -33,7 +33,7 @@ Desert, California.
 | Booking | **Not built.** `automations/bookings/` is empty. |
 | Outreach | **Not built.** `automations/outreach/` is empty. |
 | Inbound | Formspree `xzeenprg` on `/contact` → Gmail. No CRM, no auto-reply. |
-| Social | Reels ad built at `automations/social/reels-30s/` (**untracked in git**). No publishing API credentials. |
+| Social | Reels ad source and final MP4 committed at `automations/social/reels-30s/`. No publishing API credentials, so nothing can be posted yet. |
 
 ## Hard rules
 

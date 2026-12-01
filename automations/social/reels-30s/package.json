@@ -1,0 +1,24 @@
+{
+  "name": "reels-15s",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sug's Property Services \u2014 30s vertical ad for Facebook & Instagram Reels (Remotion).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts SugsReel30 out/still.png --frame=40",
+    "cover": "remotion still src/index.ts SugsReel30 out/cover.png --frame=40",
+    "render": "remotion render src/index.ts SugsReel30 out/sugs-reels-30s.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "typecheck": "tsc --noEmit",
+    "mux": "ffmpeg -y -i out/sugs-reels-30s.mp4 -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -shortest -c:v copy -c:a aac -b:a 128k -movflags +faststart out/sugs-reels-30s-final.mp4 && mv out/sugs-reels-30s-final.mp4 out/sugs-reels-30s.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}

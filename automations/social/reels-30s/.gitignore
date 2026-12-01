@@ -1,0 +1,3 @@
+# Rendered output is regenerated with `npm run render`; keep the repo light.
+out/
+node_modules/
