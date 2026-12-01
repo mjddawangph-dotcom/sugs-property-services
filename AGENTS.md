@@ -13,9 +13,10 @@ Desert, California.
 
 - Owner: Gustavo Lopez · (909) 582-6445
 - **Public email `contact@sugspropertyservices.com`** since 2026-12-02, on every
-  page and in the schema. The GBP account and the Formspree account are still
-  `sugspropertyservices@gmail.com` — form delivery did not change with the
-  displayed address.
+  page and in the schema. Domain mail is **Google Workspace** (`MX
+  smtp.google.com`), so that address can receive mail — but whether the mailbox
+  was actually provisioned is unverified. The GBP account is still
+  `sugspropertyservices@gmail.com`.
 - Live: <https://sugspropertyservices.com/>
 - Hosting: Cloudflare Pages, builds from `main`, build output dir `site`
 - **The repo is public.** No secrets, home address, ID documents, or `.env`.
@@ -36,7 +37,7 @@ Desert, California.
 | Reviews | None yet. `reviews` and `reply` commands built 2026-12-02 (dry-run only until quota). No reviews section on the site until 10+ real Google reviews exist. |
 | Booking | **Not built.** `automations/bookings/` is empty. |
 | Outreach | **Not built.** `automations/outreach/` is empty. |
-| Inbound | Formspree `xzeenprg` on `/contact` → Gmail. No CRM, no auto-reply. |
+| Inbound | Formspree `xzeenprg` on `/contact`. **Target email unverified** — the Formspree dashboard needs a login we do not hold. Do not assume it followed the public-address change. No CRM, no auto-reply. |
 | Social | Reels ad source and final MP4 committed at `automations/video/`. No publishing API credentials, so nothing can be posted yet. |
 | OAuth consent screen | **In production since 2026-12-02** (published unverified: Danger UI and a hard 100-user cap apply). Branding set: home `https://sugspropertyservices.com/`, privacy `/privacy`, authorized domain `sugspropertyservices.com`. Demo surface at `/app/`. |
 | OAuth verification demo | Clickable surface at `/app/` (`site/app/index.html`, `noindex`, absent from the sitemap) plus a `SugsAppSplash` video in `automations/video/`. |
