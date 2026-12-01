@@ -15,7 +15,7 @@ cannot make live calls until Google approves API access**.
 | v4 API (`mybusiness.googleapis.com`) | not enableable yet — restricted until approval |
 | OAuth client | created — `SUGS GBP CLI` (Desktop app) |
 | Test users | `mjddawang.ph@gmail.com`, `sugspropertyservices@gmail.com` |
-| OAuth token | authorized 2026-11-24, stored at `~/.config/sugs-gbp/token.json` |
+| OAuth token | authorized 2026-12-01T18:20Z, stored at `~/.config/sugs-gbp/token.json` |
 | Access request | **not submitted** — eligible 2027-01-23 |
 | Approved quota | 0 QPM, confirmed by a 429 on `accounts` |
 
@@ -73,10 +73,11 @@ Enable these four in the API Library (links go straight to each):
 3. Add scope `https://www.googleapis.com/auth/business.manage`.
 4. Add `sugspropertyservices@gmail.com` as a test user.
 
-> **Testing-mode caveat:** refresh tokens for External apps in Testing expire
-> after 7 days. For a durable automation, publish the app and complete Google's
-> sensitive-scope verification, or accept re-running `auth` weekly. A Google
-> Workspace "Internal" app avoids this, but this business uses a consumer Gmail.
+> **Testing-mode caveat — resolved 2026-12-02:** the consent screen spent its
+> first weeks in Testing status, where refresh tokens expire after 7 days
+> regardless of use. The app is now **In production**, so that limit is gone and
+> this token is durable. If the app is ever moved back to Testing, the 7-day
+> expiry returns and `auth` has to be re-run weekly.
 
 ### 4. Create the OAuth client
 

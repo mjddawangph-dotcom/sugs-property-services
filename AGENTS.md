@@ -28,13 +28,14 @@ Desert, California.
 | Bing Webmaster | **Unverified** — no `BingSiteAuth.xml` and no verification TXT found |
 | Google Business Profile | Verified 2026-11-24 · Place ID `ChIJPQJ1OqW3VyIRKWMs3o_qEcg` |
 | GBP API access | Project `536180103951`. OAuth wired end to end. **Quota 0 QPM.** Eligible to request access **2027-01-23**. |
-| GBP OAuth token | **Dead** — expired 2026-11-30 from the 7-day Testing-mode limit. Nothing depends on it yet. |
+| GBP OAuth token | **Live and durable** — authorized 2026-12-01T18:20Z as `mjddawang.ph@gmail.com` (confirmed a profile manager). Calls still return 429 until quota is granted; that is the only remaining API dependency. |
 | Reviews | None. No reviews section on the site by design until 10+ real Google reviews exist. |
 | Booking | **Not built.** `automations/bookings/` is empty. |
 | Outreach | **Not built.** `automations/outreach/` is empty. |
 | Inbound | Formspree `xzeenprg` on `/contact` → Gmail. No CRM, no auto-reply. |
 | Social | Reels ad source and final MP4 committed at `automations/video/`. No publishing API credentials, so nothing can be posted yet. |
-| OAuth verification demo | Clickable surface at `/app/` (`site/app/index.html`, `noindex`, absent from the sitemap) plus a `SugsAppSplash` video in `automations/video/`. Consent screen is **still in Testing**; nothing has been published or submitted. |
+| OAuth consent screen | **In production since 2026-12-02** (published unverified: Danger UI and a hard 100-user cap apply). Branding set: home `https://sugspropertyservices.com/`, privacy `/privacy`, authorized domain `sugspropertyservices.com`. Demo surface at `/app/`. |
+| OAuth verification demo | Clickable surface at `/app/` (`site/app/index.html`, `noindex`, absent from the sitemap) plus a `SugsAppSplash` video in `automations/video/`. |
 
 ## Hard rules
 
@@ -51,9 +52,10 @@ Desert, California.
 - Several docs still assert that Search Console is unverified and that there is
   no analytics. **They are wrong.** Trust the table above; re-check with `dig`
   before repeating any of it.
-- The OAuth refresh token dies every 7 days while the consent screen sits in
-  **Testing** status. Refreshing an access token does not extend it — the clock
-  is on the grant. Publishing the app removes the limit.
+- Refresh tokens died every 7 days while the consent screen was in **Testing**
+  status, and refreshing an access token never extended that clock. The app moved
+  to **In production** on 2026-12-02, so the limit no longer applies — but if it
+  is ever moved back to Testing, the 7-day expiry returns.
 - The GBP CLI can only `--dry-run` until quota is granted. A live call returns
   429, which is the expected state, not a bug.
 - Root `DEV_GUIDE.md` is only a pointer to `docs/05-runbook/DEV_GUIDE.md`. Do
