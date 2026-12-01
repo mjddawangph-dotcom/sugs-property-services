@@ -426,7 +426,8 @@ exceptions; do not add temporary dates to the schema.
 [x] Add and verify the HTTPS www-to-apex 301 redirect.
 [ ] Enable Always Use HTTPS (HTTP-to-HTTPS redirect).
 [ ] Disable the legacy GitHub Pages deployment.
-[ ] Submit the sitemap in Google Search Console.
+[x] Verify the domain in Google Search Console (2026-12-02; DNS TXT records live).
+[ ] Confirm sitemap.xml is submitted there and showing "Success" (13 URLs).
 [ ] Test light/dark toggle, reload persistence, and OS dark preference.
 [ ] Test mobile layout, carousel swiping, and the mobile menu in both themes.
 [ ] Check the fixed watermark at 320, 390, 820, 821, and 1440 widths.

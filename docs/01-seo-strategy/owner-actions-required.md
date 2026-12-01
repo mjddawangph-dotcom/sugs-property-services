@@ -1,6 +1,6 @@
 # Owner Actions — Everything That Cannot Be Done From the Code
 
-**Last updated:** 2026-11-15
+**Last updated:** 2026-12-02 (GSC and GA4 verified live by DNS/HTTP check)
 **Companion doc:** [Competitive gap analysis](competitive-gap-analysis-lara-landscaping.md)
 
 This file is the to-do list for work that needs a real person: logins, verification,
@@ -14,9 +14,14 @@ ranking and not ranking at all.**
 
 ## 1. Blocking — this week
 
-### 1.1 Google Search Console (30 min)
+### 1.1 Google Search Console — ✅ domain verified 2026-12-02
 
-Nothing else matters until Google knows the site exists.
+Two `google-site-verification` TXT records are live on the domain (confirmed by
+`dig` on 2026-12-02). **Still open:** confirm `sitemap.xml` is submitted under
+Sitemaps (expect "Success" and 13 URLs), and request indexing for any page added
+since the last crawl.
+
+Steps below are kept for reference.
 
 1. Go to <https://search.google.com/search-console>.
 2. **Add property → Domain** (not URL prefix). Enter `sugspropertyservices.com`.
@@ -73,17 +78,25 @@ After it goes live:
 - **Send me the Maps URL** so I can add `sameAs`, the review link, and turn on the
   reviews section. A ready-to-paste snippet is in §7.2.
 
-### 1.4 Analytics (30 min)
+### 1.4 Analytics — 🟡 GA4 live 2026-12-01, conversion events missing
 
-Right now there is no way to know whether any of this works.
+GA4 property `G-9S905HZ28N` is in every page head and confirmed serving. The
+privacy policy already discloses the analytics cookies.
 
-1. Cloudflare dashboard → **Analytics & Logs → Web Analytics → Add a site**.
-2. Copy the beacon snippet.
-3. **First** update `site/privacy.html` to disclose analytics, then add the snippet to
-   the `<head>` of every page.
+What is still open is **conversion tracking**: nothing fires on a `tel:` tap or a
+form submit, so ranking is measurable but conversion is not. Add both events in
+`site/script.js`, then confirm them in GA4 DebugView.
 
-Track these two events once it is running: `tel:` taps and form submits. Ranking
-without conversion data is half a measurement.
+Two events are worth tracking, and neither exists yet:
+
+| Event | Trigger | Why |
+|---|---|---|
+| `phone_tap` | click on any `tel:` link | for local service work most conversions are calls, not forms |
+| `form_submit` | successful Formspree submission | tells you whether the quote form actually works |
+
+Send them with `gtag('event', ...)`, only after the form resolves successfully,
+and verify both in GA4 DebugView. Ranking without conversion data is half a
+measurement.
 
 ---
 

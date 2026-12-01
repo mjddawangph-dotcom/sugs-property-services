@@ -1,0 +1,112 @@
+SUG'S PROPERTY SERVICES - WEBSITE STATUS AND REMAINING TASKS
+Last updated: 2026-11-24
+Live site: https://sugspropertyservices.com/
+Source: main branch
+Hosting: Cloudflare Pages
+Published copy: Cloudflare Pages deployment from main
+
+
+CURRENT STATUS
+==============
+- Site is live on Cloudflare Pages over HTTPS.
+- HTTPS redirects are working:
+  - http://sugspropertyservices.com -> https://sugspropertyservices.com
+  - http://www.sugspropertyservices.com -> HTTPS -> https://sugspropertyservices.com
+- www redirects to the apex domain with a 301.
+- noindex has been removed; the site is indexable.
+- Prices, ZIP/city list, photos, phone, email, Formspree, and privacy policy are
+  approved/live.
+- Formspree is verified working.
+- Operating hours are published as 7:00 AM-7:00 PM daily in the contact box,
+  footers, and structured data.
+- Reviews section is intentionally omitted until real Google Reviews exist.
+- Apple touch icon, favicon, social metadata, LocalBusiness schema, robots.txt,
+  and sitemap.xml are in place.
+- Cloudflare security headers are live.
+- Responsive image variants and self-hosted Inter font are live.
+- Lighthouse mobile: Performance varies 78-92 across runs, Accessibility 100,
+  Best Practices 81, SEO 100. The variance and the Best Practices warnings come
+  from Cloudflare's injected challenge script, not from site code.
+- The old GitHub Pages URL now returns 404.
+- The old home address is still present in Git history. It is redacted from the
+  current public documentation.
+- The branded 404 page is live at /404, but unknown paths currently return an
+  empty 404 body from Cloudflare instead of the branded page. This is a
+  low-priority platform issue.
+
+
+VERIFICATION
+============
+The owner has confirmed that the full verification checklist works.
+The old verification checkboxes were removed rather than marked complete.
+No verification items were checked by the assistant.
+
+
+REMAINING ACTIONS
+=================
+1. [DONE 2026-12-02] Google Search Console domain verified.
+   - Two google-site-verification TXT records are live in DNS (confirmed by dig).
+   - Still open: confirm sitemap.xml shows "Success" under Sitemaps. Submit
+     https://sugspropertyservices.com/sitemap.xml if it is missing.
+
+2. Add and verify the site in Bing Webmaster Tools.
+   - Verify the domain.
+   - Submit https://sugspropertyservices.com/sitemap.xml.
+
+3. Complete the Google Business Profile (verified 2026-11-24).
+   - Website, hours (7:00 AM-7:00 PM daily), services, and service areas must
+     match the site exactly.
+   - Upload 10+ photos, then 3-5 per week.
+   - Post once a week; reply to every review within 48 hours.
+   - Freeze name, address, and phone; post-verification edits can trigger
+     re-verification.
+   - Send the Maps/review URL so sameAs and /leave-a-review/ can be wired up.
+
+4. Add Google Reviews after the Google Business Profile is active.
+   - Link to the Google profile or use an approved Google Reviews widget.
+   - Never add fictional reviews, ratings, or review counts.
+   - Update the privacy policy if a third-party reviews widget is embedded.
+
+5. Review the privacy policy with the owner or an attorney.
+   - The current policy is live at https://sugspropertyservices.com/privacy.
+   - Confirm data handling, retention, and California privacy wording.
+
+6. Harden the GitHub account and repository.
+   - Enable two-factor authentication.
+   - Enable branch protection for main.
+   - Enable secret scanning and push protection.
+   - Review collaborators and GitHub App access.
+
+7. Decide what to do about the old home address in public Git history.
+   - The current file is redacted.
+   - To remove the history, either make the repository private or rewrite the
+     Git history and force-push. Do not rewrite history without a backup.
+
+8. Clean up the GitHub Pages setting if it still shows gh-pages.
+   - The old URL is already returning 404.
+   - To make the setting match, set Pages Source to None and save.
+   - The gh-pages branch can remain or be deleted after confirming the old URL
+     stays disabled.
+
+9. Fix the custom 404 fallback.
+   - Low priority; the site still returns a correct 404 status.
+   - Confirm whether the Cloudflare project is Pages or a Worker.
+   - If it is a Worker with static assets, set not_found_handling to 404-page.
+   - If it is Pages, check the Custom Domain/404 behavior in the project.
+
+10. Consider enabling HSTS.
+    - Always Use HTTPS is already on, so HSTS can be enabled after confirming
+      every subdomain works over HTTPS.
+
+11. Optional: add a Content-Security-Policy.
+    - Test it against the inline theme scripts, Formspree, and external form
+      submission flow before enabling.
+
+12. [DONE 2026-12-01] Analytics: GA4 G-9S905HZ28N is live on every page and the
+    privacy policy discloses the cookies.
+    - Still open: no tel: or form-submit events are tracked, so traffic is
+      measurable but conversion is not.
+
+13. Optional: review Cloudflare Bot Fight Mode or JavaScript Detections.
+    - These currently produce the Lighthouse Best Practices warnings.
+    - This is a security tradeoff; do not disable protections just for a score.

@@ -5,13 +5,22 @@
 **Our site:** https://sugspropertyservices.com/
 **Method:** Full HTML fetch and parse of all 26 competitor URLs and both our URLs; metadata, heading, schema, image, internal-link, word-count and duplicate-content analysis. Numbers below are measured, not estimated.
 
+> **Status update — 2026-12-02 (verified; supersedes the Phase 0 list below).**
+> Google Search Console **domain verification is done** — two
+> `google-site-verification` TXT records are live in DNS. Bing Webmaster Tools is
+> **still unverified** (no `BingSiteAuth.xml`, no verification TXT record). GA4 is
+> live on every page, but **no `tel:` or form-submit events are tracked yet**, so
+> §3.6 is half resolved: traffic is now visible, conversions are not. The §2
+> scorecard is a 2026-11-15 measurement and has **not** been re-measured — read it
+> as a dated snapshot, not current state.
+
 ---
 
 ## 1. The short version
 
 Three things are true at once, and they matter in this order:
 
-1. **Our domain is 4 days old.** `sugspropertyservices.com` was registered **2026-11-11** (Verisign RDAP). It has one indexable page, no Search Console verification, and no analytics. We are not "behind" Lara on SEO — we have not started the clock yet.
+1. **Our domain is 4 days old** *(as of 2026-11-15; Search Console verification and GA4 have both since shipped — see the status note at the top)*. `sugspropertyservices.com` was registered **2026-11-11** (Verisign RDAP). It had one indexable page, no Search Console verification, and no analytics at the time of this measurement. We are not "behind" Lara on SEO — we had not started the clock yet.
 2. **We are not competing for the same query.** Our only page never uses the word "landscaping" (**0 occurrences**) and its H1 is about lawn mowing at $50/cut. Lara has a dedicated page titled *"Landscaping in Victorville, CA"* with an exact-match H1. There is no page here for Google to rank for that query — the closest we get is a mowing page that mentions Victorville three times.
 3. **Their #1 is almost certainly riding on their Google Business Profile, not their on-page SEO.** Their homepage H1 is *"Your yard, transformed."* — zero keywords, zero city. Their JSON-LD points at a Google Maps `place_id`, and they show **4.9 ★ / 105 Google reviews**, CSLB license, and BBB A+ on every page. That is a local-pack play with a clean website attached. Copying their meta tags will not beat them; matching their off-site signals plus writing better pages will.
 
@@ -43,7 +52,7 @@ Three things are true at once, and they matter in this order:
 | License / insurance / BBB | ✗ | CSLB #932542 (C-27), BBB A+ | — |
 | Project photos on site | 13 | 50+ | 37 |
 | Analytics | ✗ | ✓ (Umami) | — |
-| Search Console / BWT verified | ✗ (per launch checklist) | Probable | — |
+| Search Console / BWT verified | GSC ✓ 2026-12-02 · BWT ✗ | Probable | — |
 | Domain age | 4 days | Unknown | — |
 | Starting prices published | ✓ ($50 / $150 / $85) | ✗ (none) | **We win** |
 | Days open | 7 | Mon–Fri | **We win** |
@@ -129,7 +138,7 @@ Neither site has `WebSite` + `SearchAction`, `BreadcrumbList`, or per-URL `@id` 
 
 ### 3.6 Measurement
 
-They run Umami analytics and track `phone-tap` and `review-click` events. We run nothing, and Search Console is still unverified. **We currently cannot tell whether any of this work succeeds.**
+They run Umami analytics and track `phone-tap` and `review-click` events. At the time of writing we ran nothing and Search Console was unverified. **Update 2026-12-02:** GA4 is live and GSC is verified, so traffic is measurable; `tel:` taps and form submits are still **not** tracked as events, so conversion is not.
 
 ---
 
@@ -158,9 +167,9 @@ They run Umami analytics and track `phone-tap` and `review-click` events. We run
 
 ### Phase 0 — next 72 hours (nothing else counts until this is done)
 
-1. **Verify Google Search Console** (domain property, Cloudflare DNS TXT) and submit `sitemap.xml`.
-2. **Verify Bing Webmaster Tools**; submit the sitemap.
-3. **Add analytics** (Cloudflare Web Analytics) and track `tel:` taps + form submits as events. Update the privacy policy first.
+1. **Verify Google Search Console** (domain property, Cloudflare DNS TXT) and submit `sitemap.xml`. — ✅ domain verified 2026-12-02; sitemap submission still to confirm
+2. **Verify Bing Webmaster Tools**; submit the sitemap. — ❌ not done
+3. **Add analytics** (Cloudflare Web Analytics) and track `tel:` taps + form submits as events. Update the privacy policy first. — ✅ GA4 live; ❌ events not tracked
 4. **Finish the Google Business Profile.** This is the highest-leverage item in the entire document. Without it we cannot appear in the map pack for *any* query, and map-pack clicks outnumber organic clicks for "landscaping near me" intent.
 5. **Fix `robots.txt`.** `User-agent: * / Disallow: /` blocks every crawler that is not on the whitelist — including AI search engines and most aggregators. Googlebot and Bingbot are allowed, so this is not fatal, but it is a footgun with no upside. Replace the catch-all with `Allow: /` and keep the explicit AI-training disallows if that is a deliberate policy choice.
 6. **Fix the empty 404 body** (known platform issue in the launch checklist).
@@ -286,8 +295,9 @@ Google Business Profile, Bing Places, Apple Business Connect, Yelp, BBB, Nextdoo
 
 ## 8. The one-page action list
 
-- [ ] Verify GSC + Bing Webmaster Tools; submit sitemap
-- [ ] Install analytics with `tel:` and form events
+- [x] Verify Google Search Console — done 2026-12-02, DNS TXT records live
+- [ ] Verify Bing Webmaster Tools; confirm sitemap submitted in both
+- [ ] Install analytics with `tel:` and form events (GA4 is live; events are not)
 - [ ] Complete Google Business Profile (services, hours, areas, photos)
 - [ ] Fix `robots.txt` catch-all
 - [ ] Rewrite homepage title/H1 to include "landscaping"
@@ -322,9 +332,9 @@ that need owner action. Full details and ready-to-paste snippets are in
 | `robots.txt` catch-all unblocked (AI-crawler blocks kept) | Done |
 | Gallery page with 10 real photos and captions | Done |
 | Homepage: 760 → 855 words, 1 → 27 crawlable internal links | Done |
-| Google Search Console / Bing verification | **Owner — §1.1, §1.2** |
+| Google Search Console / Bing verification | GSC **done 2026-12-02** · Bing **owner — §1.2** |
 | Google Business Profile completion | **Owner — §1.3** |
-| Analytics + event tracking | **Owner — §1.4** |
+| Analytics + event tracking | GA4 live 2026-12-01 · events **owner — §1.4** |
 | Licence, insurance, founding year, ZIP, geo, `sameAs` | **Owner — §2** |
 | Hesperia and Apple Valley city pages | **Waiting on local detail — §4.1** |
 | Review system, citations, local links | **Owner — §3** |
