@@ -34,6 +34,7 @@ Desert, California.
 | Outreach | **Not built.** `automations/outreach/` is empty. |
 | Inbound | Formspree `xzeenprg` on `/contact` → Gmail. No CRM, no auto-reply. |
 | Social | Reels ad source and final MP4 committed at `automations/social/reels-30s/`. No publishing API credentials, so nothing can be posted yet. |
+| OAuth verification demo | `SugsAppSplash` composition — 4 s logo splash + "Coming soon", rendered to `out/app-splash.mp4`. Consent screen is **still in Testing**; nothing has been published or submitted. |
 
 ## Hard rules
 

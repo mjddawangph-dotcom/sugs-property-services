@@ -8,6 +8,8 @@
     "still": "remotion still src/index.ts SugsReel30 out/still.png --frame=40",
     "cover": "remotion still src/index.ts SugsReel30 out/cover.png --frame=40",
     "render": "remotion render src/index.ts SugsReel30 out/sugs-reels-30s.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "still:app": "remotion still src/index.ts SugsAppSplash out/app-splash.png --frame=100",
+    "render:app": "remotion render src/index.ts SugsAppSplash out/app-splash.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "typecheck": "tsc --noEmit",
     "mux": "ffmpeg -y -i out/sugs-reels-30s.mp4 -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -shortest -c:v copy -c:a aac -b:a 128k -movflags +faststart out/sugs-reels-30s-final.mp4 && mv out/sugs-reels-30s-final.mp4 out/sugs-reels-30s.mp4"
   },

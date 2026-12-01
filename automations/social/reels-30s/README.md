@@ -115,6 +115,25 @@ To bake in a track you own, drop it in `public/` and pass
 `--audio=public/track.mp3` to `remotion render` (or add `<Audio>` in
 `src/Reel.tsx`) and skip the mux step.
 
+## App splash composition — OAuth verification demo
+
+A second composition lives in this project: `SugsAppSplash`, **4.0 s at
+1080×1920, 30 fps**. The emblem draws itself on, the wordmark sets underneath,
+and "Coming soon" arrives last. `src/AppSplash.tsx`.
+
+It exists so there is a visible product surface for Google's sensitive-scope
+verification of the GBP OAuth client. It is **not** a shipping app: Remotion
+renders a video, not a runnable application. If a reviewer needs a clickable
+surface, that is a separate one-file HTML page.
+
+```bash
+npm run still:app     # one frame → out/app-splash.png
+npm run render:app    # 4 s → out/app-splash.mp4
+```
+
+`out/` is gitignored, but `out/app-splash.mp4` and its still are committed
+explicitly, the same way the reel's final render is.
+
 ## Upload notes
 
 - Upload `out/sugs-reels-30s.mp4` as a **Reel**; keep "Original audio" or add
