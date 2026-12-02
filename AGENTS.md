@@ -34,7 +34,7 @@ Desert, California.
 | Google Business Profile | Verified 2026-11-24 · Place ID `ChIJPQJ1OqW3VyIRKWMs3o_qEcg` |
 | GBP API access | Project `536180103951`. OAuth wired end to end. **Quota 0 QPM.** Eligible to request access **2027-01-23**. |
 | GBP OAuth token | **Live and durable** — authorized 2026-12-01T18:20Z as `mjddawang.ph@gmail.com` (confirmed a profile manager). Calls still return 429 until quota is granted; that is the only remaining API dependency. |
-| Reviews | None yet. `reviews` and `reply` commands built 2026-12-02 (dry-run only until quota). No reviews section on the site until 10+ real Google reviews exist. |
+| Reviews | **4 live reviews, 5.0 average**, all posted 2026-12-02. **All four answered 2026-12-03** via <https://business.google.com/reviews>, shown publicly as "Response from the owner" (checked on the public listing, not the API — `reviews` still 429s). Text and the posting gotchas in `automations/gbp/review-replies.md`; a **weekly DSH task** (*Reply to new Google reviews*, Saturdays 00:00 Asia/Manila) re-checks it and posts replies, holding negative ones for Gus. The `reply` command needs a review ID the API cannot return until quota. No reviews section on the site until 10+ real Google reviews exist. |
 | Booking | **Not built.** `automations/bookings/` is empty. |
 | Outreach | **Not built.** `automations/outreach/` is empty. |
 | Inbound | Formspree `xzeenprg` on `/contact` → **`sugspropertyservices@gmail.com`**, confirmed in the form's Workflow on 2026-12-02. `contact@sugspropertyservices.com` was added as a second linked email but is **PENDING verification**; the form still delivers to the Gmail until it is verified *and* the Workflow email action is repointed. Free plan: 2/2 linked emails, 50 submissions/month. |
