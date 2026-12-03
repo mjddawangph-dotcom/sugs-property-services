@@ -619,11 +619,33 @@
     });
   }
 
+  // Reviews: the track holds one set of cards; clone it once so the
+  // translateX(-50%) loop restarts on identical content.
+  function initializeReviewLoop() {
+    const track = document.querySelector(".review-track");
+
+    if (!track || track.querySelector(".review-card--clone")) {
+      return;
+    }
+
+    [...track.children].forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.classList.add("review-card--clone");
+      clone.setAttribute("aria-hidden", "true");
+      track.append(clone);
+    });
+
+    if (!reducedMotion.matches) {
+      track.classList.add("is-looping");
+    }
+  }
+
   initializeYear();
   initializeReveals();
   initializeTheme();
   initializeMobileMenu();
   initializeAreaModal();
   initializeCarousel();
+  initializeReviewLoop();
   initializeFormspree();
 })();

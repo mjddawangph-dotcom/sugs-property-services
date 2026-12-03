@@ -441,6 +441,8 @@ html[data-theme="dark"] .theme-icon-sun {
 .hero-photo {
   position: relative;
   overflow: hidden;
+  /* Bottom-right corner is a deliberate deep sweep; the badge inside
+     echoes it concentrically so the inset stays even. */
   border-radius: 28px 28px 90px 28px;
   box-shadow: var(--shadow);
 }
@@ -568,6 +570,89 @@ html[data-theme="dark"] .theme-icon-sun {
   display: inline-block;
   margin-top: 24px;
   font-weight: 700;
+}
+
+/* Google reviews — static copies of the four live GBP reviews */
+.review-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.review-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+}
+
+.review-track.is-looping {
+  animation: review-scroll 52s linear infinite;
+}
+
+.review-track.is-looping:hover,
+.review-track.is-looping:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes review-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.review-card {
+  flex: 0 0 min(360px, 78vw);
+  margin: 0 22px 0 0;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.review-stars {
+  margin-bottom: 14px;
+  color: #d8a13a;
+  letter-spacing: 0.16em;
+}
+
+.review-card blockquote {
+  margin: 0;
+}
+
+.review-card blockquote p {
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.review-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 18px;
+  font-size: 0.82rem;
+}
+
+.review-card figcaption strong {
+  color: var(--ink);
+}
+
+.review-card figcaption span {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .review-stars {
+  color: #e3b862;
+}
+
+.review-source {
+  margin-top: 26px;
+  font-size: 0.9rem;
 }
 
 /* Native scroll-snap slideshow */
@@ -1384,6 +1469,19 @@ html[data-theme="dark"] :focus-visible {
 
 /* Respect visitor motion preferences everywhere */
 @media (prefers-reduced-motion: reduce) {
+  .review-track.is-looping {
+    animation: none;
+  }
+
+  .review-marquee {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .review-card {
+    scroll-snap-align: start;
+  }
+
   html {
     scroll-behavior: auto;
   }
