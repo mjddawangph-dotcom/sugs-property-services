@@ -454,11 +454,13 @@ html[data-theme="dark"] .theme-icon-sun {
 .photo-badge {
   position: absolute;
   right: 22px;
-  bottom: 26px;
+  bottom: 22px;
   left: 22px;
   padding: 20px;
   border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 14px;
+  /* 90px outer sweep - 22px inset = 68px, sharing its centre, so the gap
+     round the corner matches the 22px on the other sides. */
+  border-radius: 14px 14px 68px 14px;
   background: rgba(251, 250, 247, 0.96);
 }
 
