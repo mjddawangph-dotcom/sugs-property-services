@@ -86,3 +86,12 @@ Price assessment: **Great price**
 > Patricia, thank you. The trees are my favorite part of the job. Slow work, but
 > you can see it when it's done right. Glad the lawn looks sharp too, and thanks
 > for saying the price was fair. — Gus
+
+---
+
+## Weekly check — 2026-12-05
+
+Re-read the public listing (`place_id:ChIJPQJ1OqW3VyIRKWMs3o_qEcg`, Reviews
+tab). Still **4 reviews, 5.0 average**, same four reviewers, and all four still
+show "Response from the owner" with the replies above unchanged. No new reviews;
+nothing posted. The reply set here matches the live listing.
