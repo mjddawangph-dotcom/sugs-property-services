@@ -635,8 +635,26 @@
       track.append(clone);
     });
 
+    // Start the loop when the quotes are actually on screen; starting it on
+    // load means the first quote is already half-scrolled away on arrival.
     if (!reducedMotion.matches) {
-      track.classList.add("is-looping");
+      const marquee = track.closest(".review-marquee") || track;
+
+      if (typeof window.IntersectionObserver === "function") {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              track.classList.add("is-looping");
+              observer.disconnect();
+            }
+          },
+          { rootMargin: "200px 0px" }
+        );
+
+        observer.observe(marquee);
+      } else {
+        track.classList.add("is-looping");
+      }
     }
   }
 

@@ -184,7 +184,7 @@
   </script>
 </head>
 
-<body>
+<body class="page-contact">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -211,6 +211,10 @@
           <a href="/contact/">Contact</a>
         </nav>
 
+        <a class="header-phone" href="tel:+19095826445">
+          <svg class="header-phone-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1Z"/></svg>
+          <span>(909) 582-6445</span>
+        </a>
         <button
           class="theme-toggle"
           id="theme-toggle"
@@ -245,7 +249,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <nav class="container breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
@@ -254,7 +258,6 @@
     </nav>
     <section class="page-hero">
       <div class="container">
-        <p class="eyebrow">Open daily, 7:00 AM–7:00 PM</p>
         <h1>Request a quote</h1>
         <p class="lead">Tell us the address and what the property needs. We will follow up with questions and a price before any work starts.</p>
       </div>
@@ -263,12 +266,10 @@
     <section class="section">
       <div class="container quote-grid">
         <div>
-          <p class="eyebrow">Talk to us</p>
           <h2>Two ways to start</h2>
           <p class="lead">
-            Call and describe the property, or send the form with the address
-            and a few details. Either way, you get a price before any work
-            starts.
+            Call if you would rather talk it through, or send the form with
+            the address and what the property needs.
           </p>
 
           <ol class="steps">
@@ -335,6 +336,7 @@
               <label for="service">Service needed *</label>
               <select id="service" name="service" required data-fs-field>
                 <option value="" disabled selected>Choose a service</option>
+                <option>Not sure — describe it below</option>
                 <option>Landscaping</option>
                 <option>Lawn Care &amp; Maintenance</option>
                 <option>Weed Treatment</option>
@@ -383,36 +385,22 @@
 
     <section class="section section-tinted">
       <div class="container prose">
-        <h2>Before you send</h2>
+        <h2>Before we quote</h2>
         <p>
           Two photos of the yard and the approximate lot size do more for a
-          quote than a long description. If you have had work done before and
-          know what it cost, that helps too.
+          quote than a long description. Email them to
+          <a href="mailto:contact@sugspropertyservices.com">contact@sugspropertyservices.com</a>
+          or send them when we reply. If you have had work done before and know
+          what it cost, that helps too.
         </p>
         <p>
-          Not sure which service you need? Describe the problem on the form.
-          <a href="/faq/">The FAQ</a> also covers pricing, service areas, and
-          what is included.
+          Not sure which service you need? Describe the problem in the details
+          box &mdash; that is enough to start. <a href="/faq/">The FAQ</a> also
+          covers pricing, service areas, and what is included.
         </p>
       </div>
     </section>
 
-  <section class="section section-tinted">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Next step</p>
-        <h2>Get a straightforward quote.</h2>
-        <p>
-          Tell us the address and what the property needs. We will follow up to
-          confirm scope and price before any work starts.
-        </p>
-      </div>
-      <div class="button-row">
-        <a class="button" href="/contact/">Request a quote</a>
-        <a class="button button-outline" href="tel:+19095826445">Call (909) 582-6445</a>
-      </div>
-    </div>
-  </section>
   </main>
 
   <footer class="site-footer">
