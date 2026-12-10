@@ -22,6 +22,31 @@ Desert, California.
 - **The repo is public.** No secrets, home address, ID documents, or `.env`.
 - `gh-pages` is a legacy branch. Do not update it.
 
+## Browser work — the client's Chrome profile, always
+
+Every browser step for this client — Search Console, Analytics, Ads, Business
+Profile, Workspace admin, Cloudflare, Meta Business Suite, the live site — runs
+in the **Gustavo Lopez Chrome profile on the `jarvis-main-seat` seat, screen 2**
+(`DISPLAY=:10`). No other profile, no other browser, no other screen.
+
+- Identify it: Chrome **`Profile 3`**, signed in as **Gustavo Lopez**
+  (`sugspropertyservices@gmail.com`, with `contact@sugspropertyservices.com`
+  also added). Launch explicitly with `--profile-directory="Profile 3"`.
+- Not `Default` (Marcus's account), not `Profile 1`
+  (`support@sugspropertyservices.com`), not `Profile 5` (the second Gustavo
+  Lopez profile, `contact@` only), not Brave, not the host display `:0.0`.
+- Check before the first click of a task: the window's account must read
+  Gustavo Lopez. A page signed in as anyone else is a stop-and-say-so — not
+  something to repair by switching accounts inside the wrong profile.
+- Chrome runs on the host profile (`~/.config/google-chrome`); keep profile,
+  cookies and windows intact. Close windows with `wmctrl -c`, never `pkill`.
+- If `Profile 3` is ever renamed or removed, pick the profile whose account is
+  Gustavo Lopez and correct this rule in the same session — never fall back to
+  Marcus's profile.
+
+_Checked 2026-12-11: seat `:10` Chrome was running `Profile 3` (last used, the
+client's Ads and Business Suite tabs open), so this is the profile to keep._
+
 ## Current state (verified)
 
 | Item | State |
@@ -38,7 +63,7 @@ Desert, California.
 | Booking | **Not built.** `automations/bookings/` is empty. |
 | Outreach | **Not built.** `automations/outreach/` is empty. |
 | Inbound | Formspree `xzeenprg` on `/contact` → **`sugspropertyservices@gmail.com`**, confirmed in the form's Workflow on 2026-12-02. `contact@sugspropertyservices.com` was added as a second linked email but is **PENDING verification**; the form still delivers to the Gmail until it is verified *and* the Workflow email action is repointed. Free plan: 2/2 linked emails, 50 submissions/month. |
-| Social | **First reel live 2026-12-08 06:02** — ad 4 *Three prices* (`automations/video/ads/out/deliverables/ad-sugs-prices-reels-1080x1920.mp4`) published as a Reel to the Sug's Property Services Facebook Page **and** Instagram (`sugspropertyservices`), Public, IG cross-publish on. Posted by hand in Meta Business Suite: no publishing API credentials, so every post stays manual. Open Business Suite only in the Chrome profile `support@sugspropertyservices.com` (`Profile 1`) — the default profile is Marcus's and shows the wrong account. Page and IG had 1 follower before this post. **Three more reels are scheduled** (Planner → *Create post ▾ → Bulk upload reels*, which is the only place Business Suite offers scheduling): ad 5 *The back* 2026-12-08 23:00, ad 6 *Overgrown* 2026-12-09 02:00, ad 7 *The mower* 2026-12-09 05:00 (Asia/Manila; the picker labels the zone **Asia/Shanghai**, same UTC+8 — enter Manila clock time as is). The single-reel composer (`/latest/reels_composer`) has **no** schedule control on any of its three steps, and the bulk uploader publishes to the **Facebook Page only — no Instagram cross-publish**. |
+| Social | **First reel live 2026-12-08 06:02** — ad 4 *Three prices* (`automations/video/ads/out/deliverables/ad-sugs-prices-reels-1080x1920.mp4`) published as a Reel to the Sug's Property Services Facebook Page **and** Instagram (`sugspropertyservices`), Public, IG cross-publish on. Posted by hand in Meta Business Suite: no publishing API credentials, so every post stays manual. Open Business Suite only in the Gustavo Lopez profile (see *Browser work* above). Page and IG had 1 follower before this post. **Three more reels are scheduled** (Planner → *Create post ▾ → Bulk upload reels*, which is the only place Business Suite offers scheduling): ad 5 *The back* 2026-12-08 23:00, ad 6 *Overgrown* 2026-12-09 02:00, ad 7 *The mower* 2026-12-09 05:00 (Asia/Manila; the picker labels the zone **Asia/Shanghai**, same UTC+8 — enter Manila clock time as is). The single-reel composer (`/latest/reels_composer`) has **no** schedule control on any of its three steps, and the bulk uploader publishes to the **Facebook Page only — no Instagram cross-publish**. |
 | OAuth consent screen | **In production since 2026-12-02** (published unverified: Danger UI and a hard 100-user cap apply). Branding set: home `https://sugspropertyservices.com/`, privacy `/privacy`, authorized domain `sugspropertyservices.com`. Demo surface at `/app/`. |
 | OAuth verification demo | Clickable surface at `/app/` (`site/app/index.html`, `noindex`, absent from the sitemap) plus a `SugsAppSplash` video in `automations/video/`. |
 
@@ -60,8 +85,9 @@ Desert, California.
   a publish.
 - Preview edits with the **Preview site** button beside the composer mode chips.
   It opens the working tree's `site/` folder on loopback, in Chrome on the
-  second screen — never in the browser the GUI is running in. The preview
-  serves uncommitted files, blocks GA4, and publishes nothing.
+  second screen, in the Gustavo Lopez profile (see *Browser work* above) —
+  never in the browser the GUI is running in. The preview serves uncommitted
+  files, blocks GA4, and publishes nothing.
 
 ## Known traps
 
