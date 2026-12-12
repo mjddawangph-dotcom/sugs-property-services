@@ -11,7 +11,7 @@
 
 /* EDIT: Brand Colors */
 :root {
-  /* Reference: sweetgreen on Refero — one structural green, one lime action
+  /* Reference: sweetgreen on Refero: one structural green, one lime action
      colour, a cream canvas, and sage/sand bands. Roles are fixed: lime means
      "the primary action" and nothing else; forest is structure and text. */
   --forest: #29483d;
@@ -620,13 +620,15 @@ html[data-theme="dark"] .theme-icon-sun {
   white-space: nowrap;
 }
 
-/* Google reviews — static copies of the four live GBP reviews */
+/* Google reviews: static copies of the four live GBP reviews */
 .review-marquee {
   overflow: hidden;
-  /* The looping track is wider than the page; without paint containment its
+  /* The looping track is wider than the page; without layout containment its
      width leaks into the document's scrollable area and puts a horizontal
-     scrollbar on the whole site (measured: 2920px vs 1425px). */
-  contain: paint;
+     scrollbar on the whole site (measured: 2920px vs 1425px). Layout
+     containment contains the width without forcing the whole marquee into a
+     paint layer, leaving the moving track free to be composited. */
+  contain: layout;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
@@ -641,20 +643,32 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .review-track.is-looping {
   animation: review-scroll 52s linear infinite;
+  /* Keep the loop on its own compositor layer so a phone paints the cards
+     once and only moves the layer. */
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
-.review-track.is-looping:hover,
+/* Touch screens emulate :hover after a tap, which used to leave the loop
+   paused for good. Only pointer devices that can actually hover pause it. */
+@media (hover: hover) and (pointer: fine) {
+  .review-track.is-looping:hover {
+    animation-play-state: paused;
+  }
+}
+
 .review-track.is-looping:focus-within {
   animation-play-state: paused;
 }
 
 @keyframes review-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -1602,10 +1616,20 @@ html[data-theme="dark"] :focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .review-track.is-looping {
     animation: none;
+    will-change: auto;
+    -webkit-backface-visibility: visible;
+    backface-visibility: visible;
+  }
+
+  /* The clones only exist to make the loop seamless; in swipe mode they
+     would show every review twice. */
+  .review-card--clone {
+    display: none;
   }
 
   .review-marquee {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
   }
 
@@ -1635,7 +1659,7 @@ html[data-theme="dark"] :focus-visible {
 }
 
 /* ============================================================
-   Interior pages — added 2026-11-15
+   Interior pages, added 2026-11-15
    ============================================================ */
 
 .page-hero {
@@ -1775,6 +1799,21 @@ html[data-theme="dark"] :focus-visible {
   margin-top: 9px;
   color: var(--muted);
   font-size: 0.82rem;
+}
+
+/* Gallery page: the hero already introduces the work, so the grid opens close
+   to it, and the closing band carries the framing copy and the quote together
+   instead of stacking two padded bands. */
+.gallery-grid {
+  padding-block: 48px 64px;
+}
+
+.gallery-band {
+  padding-block: 64px 88px;
+}
+
+.gallery-cta {
+  margin-top: 56px;
 }
 
 .faq-list {

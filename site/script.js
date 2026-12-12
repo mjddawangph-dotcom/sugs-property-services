@@ -156,7 +156,7 @@
     function showResult(status, zip) {
       const inside = status === "inside";
       const title = inside
-        ? "Great news — we service your area."
+        ? "Great news: we service your area."
         : "That ZIP isn't on our current list.";
       const description = inside
         ? `ZIP ${zip} is on our service list. Call us to confirm scheduling and your exact address.`
@@ -424,8 +424,13 @@
       return;
     }
 
+    const AUTOPLAY_DELAY = 3000;
     let currentIndex = 0;
     let scrollFrame = null;
+    let autoplayTimer = null;
+    let isPointerInside = false;
+    let isFocusInside = false;
+    let isInView = typeof window.IntersectionObserver !== "function";
 
     slides.forEach((slide, index) => {
       slide.setAttribute("role", "group");
@@ -478,9 +483,6 @@
         }
       }
 
-      previousButton.disabled = index === 0;
-      nextButton.disabled = index === slides.length - 1;
-
       if (announce && changed) {
         status.textContent = `Slide ${index + 1} of ${slides.length}`;
       }
@@ -505,8 +507,46 @@
       return closestIndex;
     }
 
-    function goToSlide(index) {
-      const targetIndex = Math.max(0, Math.min(index, slides.length - 1));
+    function wrapIndex(index) {
+      return ((index % slides.length) + slides.length) % slides.length;
+    }
+
+    function canAutoplay() {
+      return (
+        slides.length > 1 &&
+        isInView &&
+        !reducedMotion.matches &&
+        !document.hidden &&
+        !isPointerInside &&
+        !isFocusInside
+      );
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer !== null) {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+
+      if (!canAutoplay()) {
+        return;
+      }
+
+      autoplayTimer = window.setInterval(() => {
+        goToSlide(currentIndex + 1, {
+          announce: false,
+          restartAutoplay: false
+        });
+      }, AUTOPLAY_DELAY);
+    }
+
+    function goToSlide(index, options = {}) {
+      const { announce = true, restartAutoplay = true } = options;
+      const targetIndex = wrapIndex(index);
       const slide = slides[targetIndex];
       const left =
         slide.getBoundingClientRect().left -
@@ -518,7 +558,11 @@
         behavior: reducedMotion.matches ? "auto" : "smooth"
       });
 
-      updateControls(targetIndex);
+      updateControls(targetIndex, announce);
+
+      if (restartAutoplay) {
+        startAutoplay();
+      }
     }
 
     function handleTrackScroll() {
@@ -552,9 +596,53 @@
       }
     });
 
+    // Pause while the visitor is pointing at or focused inside the carousel,
+    // then resume the 3-second rotation once they move away.
+    carousel.addEventListener("pointerenter", () => {
+      isPointerInside = true;
+      startAutoplay();
+    });
+
+    carousel.addEventListener("pointerleave", () => {
+      isPointerInside = false;
+      startAutoplay();
+    });
+
+    carousel.addEventListener("focusin", () => {
+      isFocusInside = true;
+      startAutoplay();
+    });
+
+    carousel.addEventListener("focusout", (event) => {
+      if (!carousel.contains(event.relatedTarget)) {
+        isFocusInside = false;
+        startAutoplay();
+      }
+    });
+
+    // Do not rotate a carousel that is off screen or in a background tab.
+    if (typeof window.IntersectionObserver === "function") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          isInView = entries.some((entry) => entry.isIntersecting);
+          startAutoplay();
+        },
+        { threshold: 0 }
+      );
+
+      observer.observe(carousel);
+    }
+
+    document.addEventListener("visibilitychange", startAutoplay);
+
+    if (typeof reducedMotion.addEventListener === "function") {
+      reducedMotion.addEventListener("change", startAutoplay);
+    }
+
     // Controls are unnecessary when there is only one slide.
     controls.hidden = slides.length < 2;
     updateControls(0, false);
+    startAutoplay();
   }
 
   function initializeFormspree() {
@@ -637,24 +725,29 @@
 
     // Start the loop when the quotes are actually on screen; starting it on
     // load means the first quote is already half-scrolled away on arrival.
-    if (!reducedMotion.matches) {
-      const marquee = track.closest(".review-marquee") || track;
+    // The class is added even under reduced motion: CSS then renders the same
+    // cards as a native horizontal scroller, with the clones hidden.
+    const marquee = track.closest(".review-marquee") || track;
 
-      if (typeof window.IntersectionObserver === "function") {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-              track.classList.add("is-looping");
-              observer.disconnect();
-            }
-          },
-          { rootMargin: "200px 0px" }
-        );
+    if (typeof window.IntersectionObserver === "function") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            track.classList.add("is-looping");
+            track.classList.remove("is-paused");
+          } else if (track.classList.contains("is-looping")) {
+            // Stop rotating once the quotes leave the viewport: on a phone
+            // the 8-card track is a large layer and an off-screen animation
+            // keeps the compositor busy while the page is being scrolled.
+            track.classList.add("is-paused");
+          }
+        },
+        { rootMargin: "200px 0px" }
+      );
 
-        observer.observe(marquee);
-      } else {
-        track.classList.add("is-looping");
-      }
+      observer.observe(marquee);
+    } else {
+      track.classList.add("is-looping");
     }
   }
 
