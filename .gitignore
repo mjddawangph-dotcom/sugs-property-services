@@ -24,3 +24,8 @@ Thumbs.db
 
 # Cloudflare (managed manually in the dashboard, not in-repo)
 .wrangler/
+
+# Agent working files: screenshots of client accounts, never published
+.unlazy/
+GATES.md
+.unlazy-hook-state.json
