@@ -1529,8 +1529,10 @@ html[data-theme="dark"] .promise-strip {
   background: var(--earth);
 }
 
-/* Dark surfaces need brighter art, not a cream disc: swap in the dark-cut
-   emblem. The URL resolves against this stylesheet, so it holds on every page
+/* Dark mode shows the same textless emblem as light mode: logo-dark.svg is now
+   a byte copy of Brand/Logo/Logo_No_Text.svg (2026-12-13, owner's instruction).
+   The rule stays so a different dark cut can be dropped in without touching
+   markup. The URL resolves against this stylesheet, so it holds on every page
    whether the markup uses "assets/…" or "/assets/…". */
 html[data-theme="dark"] .brand-logo {
   content: url("assets/brand/logo-dark.svg");
