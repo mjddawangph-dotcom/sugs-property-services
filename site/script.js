@@ -822,5 +822,69 @@
   initializeAreaModal();
   initializeCarousel();
   initializeReviewRotator();
+  initializeMobileContactBar();
   initializeFormspree();
+
+  // iOS overlays its browser toolbar on the page; pin the mobile contact bar
+  // to the visible viewport bottom so it does not jump when scroll direction
+  // changes. The offset changes only while the bar itself stays the same size.
+  function initializeMobileContactBar() {
+    const bar = document.querySelector(".mobile-contact");
+    const viewport = window.visualViewport;
+
+    if (!bar || !viewport) {
+      return;
+    }
+
+    let frame = null;
+    let lastOffset = "";
+
+    function isTyping() {
+      const focused = document.activeElement;
+
+      return (
+        focused &&
+        (focused.tagName === "INPUT" ||
+          focused.tagName === "TEXTAREA" ||
+          focused.tagName === "SELECT" ||
+          focused.isContentEditable)
+      );
+    }
+
+    function update() {
+      frame = null;
+
+      if (isTyping()) {
+        return;
+      }
+
+      // The gap between the layout viewport and the visible viewport is the
+      // browser toolbar. Clamp so pinch zoom cannot throw the bar off screen.
+      const rawGap =
+        window.innerHeight - (viewport.offsetTop + viewport.height);
+      const offset = Math.min(Math.max(rawGap, 0), 120);
+
+      if (offset === lastOffset) {
+        return;
+      }
+
+      lastOffset = offset;
+      bar.style.setProperty("--mobile-contact-offset", `${Math.round(offset)}px`);
+    }
+
+    function schedule() {
+      if (frame === null) {
+        frame = window.requestAnimationFrame(update);
+      }
+    }
+
+    viewport.addEventListener("resize", schedule);
+    viewport.addEventListener("scroll", schedule);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("orientationchange", schedule);
+    document.addEventListener("focusin", schedule);
+    document.addEventListener("focusout", schedule);
+
+    update();
+  }
 })();
