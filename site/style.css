@@ -431,6 +431,15 @@ html[data-theme="dark"] .theme-icon-sun {
   transform: translateY(-6px) rotate(-45deg);
 }
 
+/* Desktop header CTA. The header is sticky, so the quote button stays pinned
+   at the top while the page scrolls. */
+.header-quote {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
 .header-phone {
   display: inline-flex;
   min-height: 44px;
@@ -1330,9 +1339,16 @@ dialog::backdrop {
   transform: translateY(0);
 }
 
+/* The header CTA needs the full desktop row, so it drops before the nav does. */
+@media (max-width: 1040px) {
+  .header-quote {
+    display: none;
+  }
+}
+
 /* Between the desktop row and the mobile bar the number goes icon-only, so
    the header never has to drop navigation to fit it. */
-@media (max-width: 1100px) {
+@media (max-width: 1220px) {
   .header-phone {
     width: 44px;
     min-height: 44px;
@@ -1495,7 +1511,9 @@ dialog::backdrop {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    /* Constant padding: the bar must not grow or shrink as dynamic browser
+       chrome changes the safe-area inset while scrolling. */
+    padding: 10px 16px;
     border-top: 1px solid var(--line);
     background: var(--paper);
   }
@@ -1521,6 +1539,10 @@ dialog::backdrop {
 /* The quote page already has the form on screen; a second sticky entry point
    only competes with it. The footer drops its bar clearance to match. */
 .page-contact .mobile-contact {
+  display: none;
+}
+
+.page-contact .header-quote {
   display: none;
 }
 
@@ -1953,5 +1975,13 @@ html[data-theme="dark"] :focus-visible {
   .footer-cols {
     grid-template-columns: 1fr 1fr;
     gap: 24px 18px;
+  }
+}
+
+/* iOS home-indicator clearance, held at a fixed value so scrolling never
+   changes the pinned bar's height or padding. */
+@supports (-webkit-touch-callout: none) {
+  .mobile-contact {
+    padding-bottom: 34px;
   }
 }
