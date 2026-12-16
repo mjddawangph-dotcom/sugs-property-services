@@ -645,6 +645,114 @@
     startAutoplay();
   }
 
+  // Reviews: one quote at a time, fading up to the next every 4 seconds.
+  function initializeReviewRotator() {
+    const rotator = document.querySelector("[data-review-rotator]");
+
+    if (!rotator) {
+      return;
+    }
+
+    const cards = [...rotator.querySelectorAll(".review-card")];
+
+    if (cards.length < 2) {
+      return;
+    }
+
+    const ROTATE_DELAY = 4000;
+    let currentIndex = 0;
+    let timer = null;
+    let hasActiveCard = false;
+    let isInView = typeof window.IntersectionObserver !== "function";
+
+    function showCard(index) {
+      currentIndex = ((index % cards.length) + cards.length) % cards.length;
+
+      cards.forEach((card, cardIndex) => {
+        const active = cardIndex === currentIndex;
+        card.classList.toggle("is-active", active);
+
+        if (active) {
+          card.removeAttribute("aria-hidden");
+        } else {
+          card.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      hasActiveCard = true;
+    }
+
+    function canRotate() {
+      return (
+        isInView &&
+        !reducedMotion.matches &&
+        !document.hidden
+      );
+    }
+
+    function stop() {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      stop();
+
+      if (!canRotate()) {
+        return;
+      }
+
+      if (!hasActiveCard) {
+        showCard(currentIndex);
+      }
+
+      timer = window.setInterval(() => {
+        showCard(currentIndex + 1);
+      }, ROTATE_DELAY);
+    }
+
+    function applyMotionPreference() {
+      const rotate = !reducedMotion.matches;
+
+      rotator.classList.toggle("is-rotating", rotate);
+
+      if (!rotate) {
+        stop();
+        hasActiveCard = false;
+
+        cards.forEach((card) => {
+          card.classList.remove("is-active");
+          card.removeAttribute("aria-hidden");
+        });
+      }
+
+      start();
+    }
+
+    // Off-screen and background tabs do not rotate either.
+    if (typeof window.IntersectionObserver === "function") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          isInView = entries.some((entry) => entry.isIntersecting);
+          start();
+        },
+        { threshold: 0.2 }
+      );
+
+      observer.observe(rotator);
+    }
+
+    document.addEventListener("visibilitychange", start);
+
+    if (typeof reducedMotion.addEventListener === "function") {
+      reducedMotion.addEventListener("change", applyMotionPreference);
+    }
+
+    applyMotionPreference();
+  }
+
   function initializeFormspree() {
     const form = document.querySelector("#quote-form");
 
@@ -707,56 +815,12 @@
     });
   }
 
-  // Reviews: the track holds one set of cards; clone it once so the
-  // translateX(-50%) loop restarts on identical content.
-  function initializeReviewLoop() {
-    const track = document.querySelector(".review-track");
-
-    if (!track || track.querySelector(".review-card--clone")) {
-      return;
-    }
-
-    [...track.children].forEach((card) => {
-      const clone = card.cloneNode(true);
-      clone.classList.add("review-card--clone");
-      clone.setAttribute("aria-hidden", "true");
-      track.append(clone);
-    });
-
-    // Start the loop when the quotes are actually on screen; starting it on
-    // load means the first quote is already half-scrolled away on arrival.
-    // The class is added even under reduced motion: CSS then renders the same
-    // cards as a native horizontal scroller, with the clones hidden.
-    const marquee = track.closest(".review-marquee") || track;
-
-    if (typeof window.IntersectionObserver === "function") {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            track.classList.add("is-looping");
-            track.classList.remove("is-paused");
-          } else if (track.classList.contains("is-looping")) {
-            // Stop rotating once the quotes leave the viewport: on a phone
-            // the 8-card track is a large layer and an off-screen animation
-            // keeps the compositor busy while the page is being scrolled.
-            track.classList.add("is-paused");
-          }
-        },
-        { rootMargin: "200px 0px" }
-      );
-
-      observer.observe(marquee);
-    } else {
-      track.classList.add("is-looping");
-    }
-  }
-
   initializeYear();
   initializeReveals();
   initializeTheme();
   initializeMobileMenu();
   initializeAreaModal();
   initializeCarousel();
-  initializeReviewLoop();
+  initializeReviewRotator();
   initializeFormspree();
 })();

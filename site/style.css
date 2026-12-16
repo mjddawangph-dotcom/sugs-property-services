@@ -24,8 +24,9 @@
   --ink: #0e150e;
   --muted: #5a5f52;
   --line: #dcdfc9;
-  --lime: #e6ff55;
-  --lime-dark: #d4f03c;
+  /* Light-mode action green: a leaf green instead of the brighter lime. */
+  --lime: #7ec850;
+  --lime-dark: #6cb742;
   /* Text sits on the action fill, never the reverse. */
   --on-lime: #0e150e;
   /* Field edges need 3:1 against both the cream page and the card. */
@@ -40,6 +41,9 @@
 }
 
 html[data-theme="dark"] {
+  /* The bright lime action colour stays in the dark theme. */
+  --lime: #e6ff55;
+  --lime-dark: #d4f03c;
   --forest: #a9d3b4;
   --forest-dark: #c4e5cb;
   --sage: #223020;
@@ -620,65 +624,148 @@ html[data-theme="dark"] .theme-icon-sun {
   white-space: nowrap;
 }
 
-/* Google reviews: static copies of the four live GBP reviews */
-.review-marquee {
+/* Google reviews: one card at a time, then the summary of the live reviews */
+.review-summary {
+  margin-top: 28px;
+  padding: 26px 28px;
+  border-radius: var(--radius);
+  background: var(--sage-light);
+}
+
+.review-summary-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Rating breakdown, like the Google listing panel. The fill width is the
+   share of live reviews at that rating, so it is data, not decoration. */
+.review-distribution {
+  display: grid;
+  gap: 6px;
+}
+
+.review-dist-row {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.review-dist-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.review-dist-star {
+  color: #d8a13a;
+}
+
+.review-dist-track {
+  display: block;
+  height: 12px;
+  border-radius: 4px;
+  background: rgba(90, 95, 82, 0.14);
   overflow: hidden;
-  /* The looping track is wider than the page; without layout containment its
-     width leaks into the document's scrollable area and puts a horizontal
-     scrollbar on the whole site (measured: 2920px vs 1425px). Layout
-     containment contains the width without forcing the whole marquee into a
-     paint layer, leaving the moving track free to be composited. */
-  contain: layout;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
 
-.review-track {
-  display: flex;
-  /* Stretch every card to the tallest quote so the boxes stay a uniform size
-     whatever the length of the review. */
-  align-items: stretch;
-  width: max-content;
+.review-dist-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #d8a13a;
 }
 
-.review-track.is-looping {
-  animation: review-scroll 52s linear infinite;
-  /* Keep the loop on its own compositor layer so a phone paints the cards
-     once and only moves the layer. */
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+.review-dist-fill-full {
+  width: 100%;
 }
 
-/* Touch screens emulate :hover after a tap, which used to leave the loop
-   paused for good. Only pointer devices that can actually hover pause it. */
-@media (hover: hover) and (pointer: fine) {
-  .review-track.is-looping:hover {
-    animation-play-state: paused;
-  }
+.review-score {
+  text-align: center;
 }
 
-.review-track.is-looping:focus-within {
-  animation-play-state: paused;
+.review-score-number {
+  margin: 0;
+  color: #d8a13a;
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-@keyframes review-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
+.review-score-stars {
+  margin: 6px 0 4px;
+  color: #d8a13a;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+}
 
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.review-score-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.review-summary-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+html[data-theme="dark"] .review-dist-star,
+html[data-theme="dark"] .review-score-number,
+html[data-theme="dark"] .review-score-stars {
+  color: #e3b862;
+}
+
+html[data-theme="dark"] .review-dist-fill {
+  background: #e3b862;
+}
+
+/* Without JS, or with reduced motion, every review stays visible in a list. */
+.review-rotator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+#reviews .container {
+  max-width: 620px;
 }
 
 .review-card {
-  flex: 0 0 min(360px, 78vw);
-  margin: 0 22px 0 0;
+  margin: 0;
   padding: 26px 28px;
   border: 0;
   border-radius: var(--radius);
   background: var(--white);
+}
+
+/* Rotating mode stacks the cards in one cell so the section keeps the height
+   of the tallest quote while one card fades up and the last one fades out. */
+.review-rotator.is-rotating {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.review-rotator.is-rotating .review-card {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(28px);
+  pointer-events: none;
+  transition:
+    opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.review-rotator.is-rotating .review-card.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .review-stars {
@@ -733,10 +820,6 @@ html[data-theme="dark"] .review-stars {
   align-items: center;
   gap: 12px;
   margin-top: 24px;
-}
-
-.review-track.is-paused {
-  animation-play-state: paused;
 }
 
 /* Quiet dismiss, so the dialog's two real actions stay the loud ones. */
@@ -1614,29 +1697,6 @@ html[data-theme="dark"] :focus-visible {
 
 /* Respect visitor motion preferences everywhere */
 @media (prefers-reduced-motion: reduce) {
-  .review-track.is-looping {
-    animation: none;
-    will-change: auto;
-    -webkit-backface-visibility: visible;
-    backface-visibility: visible;
-  }
-
-  /* The clones only exist to make the loop seamless; in swipe mode they
-     would show every review twice. */
-  .review-card--clone {
-    display: none;
-  }
-
-  .review-marquee {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-  }
-
-  .review-card {
-    scroll-snap-align: start;
-  }
-
   html {
     scroll-behavior: auto;
   }
