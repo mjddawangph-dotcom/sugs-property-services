@@ -95,3 +95,32 @@ Re-read the public listing (`place_id:ChIJPQJ1OqW3VyIRKWMs3o_qEcg`, Reviews
 tab). Still **4 reviews, 5.0 average**, same four reviewers, and all four still
 show "Response from the owner" with the replies above unchanged. No new reviews;
 nothing posted. The reply set here matches the live listing.
+
+---
+
+## Weekly check, 2026-12-12
+
+Same read, this time in Chrome `Profile 3` (Gustavo Lopez) on the
+`jarvis-main-seat` seat, as the repo's *Browser work* rule now requires. Still
+**4 reviews, 5.0 average**; all four show "Response from the owner" with the
+replies above unchanged. No new reviews, nothing posted.
+
+---
+
+## Weekly check, 2026-12-19
+
+Read the public listing in Chrome `Profile 3` on the seat
+(`place_id:ChIJPQJ1OqW3VyIRKWMs3o_qEcg`, Reviews tab). Still **4 reviews, 5.0
+average**, same four reviewers. All four show "Response from the owner" with the
+replies above unchanged. No new reviews; nothing posted. The reply set here
+matches the live listing.
+
+---
+
+## Weekly check, 2026-12-26
+
+Read the public listing in Chrome `Profile 3` on the seat
+(`place_id:ChIJPQJ1OqW3VyIRKWMs3o_qEcg`, Reviews tab). Still **4 reviews, 5.0
+average**, same four reviewers (all marked 3 weeks ago). All four show
+"Response from the owner" with the replies above unchanged; no unanswered
+reviews. Nothing posted. The reply set here matches the live listing.
