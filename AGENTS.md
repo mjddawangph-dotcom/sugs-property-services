@@ -182,6 +182,12 @@ Verified 2026-12-15 with real calls:
 - Writes on a client account carry platform-restriction risk: draft the call,
   state the exact field and value, and wait for a yes before it runs.
 
+- **Facebook Page permission lost (2026-12-26):** the `facebook` connection was
+  active as Gustavo Lopez, but `FACEBOOK_LIST_MANAGED_PAGES` returned no Pages
+  and a photo post to Page `1516483611552023` failed with Graph API code 100
+  (missing `pages_read_engagement`). Reconnect the Facebook account in Composio
+  before the next Page post. Instagram `instagram_medusa-galli` still posts.
+
 This gateway belongs to this workspace only. Marcus's own Composio is separate
 (`composio` / `COMPOSIO_API_KEY`) and must not borrow these names.
 

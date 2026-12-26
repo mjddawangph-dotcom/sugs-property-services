@@ -304,7 +304,29 @@
     applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
 
     toggle.addEventListener("click", () => {
-      applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduceMotion || typeof document.startViewTransition !== "function") {
+        applyTheme(nextTheme, true);
+        return;
+      }
+
+      const rect = toggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      root.style.setProperty("--theme-x", `${x}px`);
+      root.style.setProperty("--theme-y", `${y}px`);
+      root.style.setProperty("--theme-r", `${radius}px`);
+
+      document.startViewTransition(() => {
+        applyTheme(nextTheme, true);
+      });
     });
 
     const handleSchemeChange = (event) => {
@@ -815,6 +837,23 @@
     });
   }
 
+  function initializeServicesToggle() {
+    const toggle = document.querySelector(".services-toggle");
+    const grid = document.querySelector("#services-grid");
+
+    if (!toggle || !grid) {
+      return;
+    }
+
+    toggle.addEventListener("click", () => {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+      toggle.textContent = isOpen ? "Show all services" : "Show fewer services";
+      grid.classList.toggle("is-open", !isOpen);
+    });
+  }
+
   initializeYear();
   initializeReveals();
   initializeTheme();
@@ -824,6 +863,7 @@
   initializeReviewRotator();
   initializeMobileContactBar();
   initializeFormspree();
+  initializeServicesToggle();
 
   // iOS overlays its browser toolbar on the page; pin the mobile contact bar
   // to the visible viewport bottom so it does not jump when scroll direction

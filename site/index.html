@@ -352,18 +352,22 @@
   <main id="main" tabindex="-1">
     <section class="hero section" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div class="hero-copy" data-reveal>
+        <!-- EDIT: Starting Prices -->
+        <h1 id="hero-title">
+          Lawn care and property maintenance in <span class="hero-location">Victorville</span> and <span class="hero-location">San Bernardino County</span>
+        </h1>
 
-          <!-- EDIT: Starting Prices -->
-          <h1 id="hero-title">
-            Lawn care and property maintenance in Victorville and San Bernardino County
-          </h1>
+        <div class="hero-copy" data-reveal>
 
           <p class="lead">
             Mowing from $50 per cut. Reliable, detail-oriented lawn care,
             cleanups, and landscape upkeep for homes and managed properties in
             Victorville, Hesperia, Apple Valley, and across San Bernardino
             County.
+          </p>
+
+          <p class="small-note small-note--mobile">
+            Final price depends on yard size and condition.
           </p>
 
           <div class="button-row">
@@ -393,16 +397,17 @@
             height="893"
             fetchpriority="high"
           >
-          <figcaption class="photo-badge">
-            <strong>Care that shows in the details.</strong>
-            <span>A recent front-yard project.</span>
-          </figcaption>
         </figure>
       </div>
     </section>
 
     <section class="promise-strip" aria-label="Our approach">
       <div class="container promise-grid">
+        <ul class="trust-list trust-list--mobile" aria-label="Our commitments">
+          <li>On time</li>
+          <li>Attention to detail</li>
+          <li>Fair, upfront pricing</li>
+        </ul>
         <div>
           <strong>A real person to call</strong>
           <span>Talk directly with us about your property.</span>
@@ -429,8 +434,8 @@
         </div>
 
         <!-- EDIT: Service Descriptions -->
-        <div class="services-grid">
-          <article class="service-card" data-reveal>
+        <div class="services-grid" id="services-grid">
+          <article class="service-card service-card--primary" data-reveal>
             <h3>Lawn Care &amp; Maintenance</h3>
             <p>Routine mowing, edging, and a tidy finish to keep your lawn looking cared for.</p>
           </article>
@@ -440,7 +445,7 @@
             <p>Discuss a practical approach to unwanted growth in your lawn and landscape.</p>
           </article>
 
-          <article class="service-card" data-reveal>
+          <article class="service-card service-card--primary" data-reveal>
             <h3>Clean Ups</h3>
             <p>Get overgrown or untidy outdoor spaces back to a manageable starting point.</p>
           </article>
@@ -450,7 +455,7 @@
             <p>Address sprinkler problems, leaks, and uneven coverage before they become bigger headaches.</p>
           </article>
 
-          <article class="service-card" data-reveal>
+          <article class="service-card service-card--primary" data-reveal>
             <h3>Shrub &amp; Tree Trimming</h3>
             <p>Shape shrubs and discuss suitable tree-trimming work for a neater property.</p>
             <a href="/services/shrub-tree-trimming/">Trimming details</a>
@@ -472,6 +477,14 @@
             <p>Explore a fresh lawn installation with scope, preparation, and pricing explained upfront.</p>
           </article>
         </div>
+        <button
+          class="button button-outline services-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="services-grid"
+        >
+          Show all services
+        </button>
       </div>
     </section>
 
@@ -929,8 +942,8 @@
             </div>
 
             <div class="field field-full">
-              <label for="email">Email *</label>
-              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required data-fs-field>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" data-fs-field>
             </div>
 
             <div class="field field-full">

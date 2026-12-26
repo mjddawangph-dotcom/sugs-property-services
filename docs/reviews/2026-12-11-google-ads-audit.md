@@ -84,6 +84,12 @@ opened without risking a save, so this needs a look in the campaign edit flow.
 Smart campaigns choose themes automatically; if they are broad, budget leaks to
 irrelevant searches.
 
+
+**Follow-up, same day:** the editor was opened read-only and cancelled; the 10
+selected themes and the empty negative-theme list are captured in
+[keyword-theme-audit.md](2026-12-11-keyword-theme-audit.md), with a per-theme
+rubric and the competitive field.
+
 ### 7. Images and billing — housekeeping
 - 1 of 3 rectangular and 1 of 3 square image slots used; 2 logos present.
   Filling the remaining slots is free reach on Display.
