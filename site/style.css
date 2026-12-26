@@ -1573,8 +1573,8 @@ dialog::backdrop {
     z-index: 2;
   }
 
-  #hero-title {
-    text-shadow: 2px 4px 6px #000;
+  html:not([data-theme="dark"]) #hero-title {
+    text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.08);
   }
 
   .hero-copy .button-row {
