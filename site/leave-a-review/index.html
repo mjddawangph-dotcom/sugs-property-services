@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,32 +20,40 @@
 
   <link rel="icon" type="image/svg+xml" href="/assets/brand/logo.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
-  <meta name="theme-color" content="#29483d">
+  <meta name="theme-color" content="#0f1512">
 
   <script>
     (() => {
-      let theme = "light";
+      // Dark-only launch: the theme switcher stays in the files but is hidden
+      // from the public. Set DARK_ONLY to false to allow the saved/OS theme.
+      const DARK_ONLY = true;
+      let theme = DARK_ONLY ? "dark" : "light";
       let hasSavedTheme = false;
 
-      try {
-        const saved = localStorage.getItem("sug-theme");
+      if (!DARK_ONLY) {
+        try {
+          const saved = localStorage.getItem("sug-theme");
 
-        if (saved === "dark" || saved === "light") {
-          theme = saved;
-          hasSavedTheme = true;
+          if (saved === "dark" || saved === "light") {
+            theme = saved;
+            hasSavedTheme = true;
+          }
+        } catch (error) {
+          // Storage can be unavailable in privacy modes; fall back to the OS.
         }
-      } catch (error) {
-        // Storage can be unavailable in privacy modes; fall back to the OS.
-      }
 
-      if (
-        !hasSavedTheme &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-      ) {
-        theme = "dark";
+        if (
+          !hasSavedTheme &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          theme = "dark";
+        }
       }
 
       document.documentElement.dataset.theme = theme;
+      if (DARK_ONLY) {
+        document.documentElement.dataset.themeLock = "dark";
+      }
 
       const themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) {

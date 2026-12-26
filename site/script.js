@@ -270,6 +270,7 @@
 
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const darkLocked = root.dataset.themeLock === "dark";
 
     function readSavedTheme() {
       try {
@@ -301,9 +302,13 @@
       }
     }
 
-    applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+    applyTheme(darkLocked || root.dataset.theme === "dark" ? "dark" : "light", false);
 
     toggle.addEventListener("click", () => {
+      if (darkLocked) {
+        return;
+      }
+
       const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -330,6 +335,10 @@
     });
 
     const handleSchemeChange = (event) => {
+      if (darkLocked) {
+        return;
+      }
+
       if (!readSavedTheme()) {
         applyTheme(event.matches ? "dark" : "light", false);
       }

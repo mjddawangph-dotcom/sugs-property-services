@@ -357,6 +357,13 @@ button:disabled {
   background: var(--sage-light);
 }
 
+/* Dark-only launch: the switcher stays in the markup and script but is hidden
+   from the public. Remove this rule (and DARK_ONLY in the page head scripts) to
+   bring it back. */
+html[data-theme-lock="dark"] .theme-toggle {
+  display: none;
+}
+
 .theme-icon {
   width: 19px;
   height: 19px;
