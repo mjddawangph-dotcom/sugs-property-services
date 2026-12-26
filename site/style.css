@@ -1078,6 +1078,7 @@ html[data-theme="dark"] .review-stars {
   place-items: center;
   border: 0;
   background: transparent;
+  box-shadow: none;
   scroll-snap-align: center;
 }
 
